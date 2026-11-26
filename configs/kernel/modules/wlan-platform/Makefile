@@ -23,5 +23,5 @@ wlan_options := WLAN_PLATFORM_ROOT=$(WLAN_PLATFORM_ROOT) \
 
 .PHONY: modules modules_install
 modules modules_install:
-	+$(MAKE) -C $(KERNEL_SRC) M=$(M) $(wlan_options) \
+	+$(MAKE) -C $(KERNEL_SRC) KCFLAGS=-Wno-error=format M=$(M) $(wlan_options) \
 	    KCFLAGS="$(KCFLAGS) -DCONFIG_BUS_AUTO_SUSPEND -DCONFIG_CNSS_QCA6750" $@

@@ -17,6 +17,6 @@ display_symvers := $(mm_drivers_root)/hw_fence/Module.symvers \
 
 .PHONY: modules modules_install
 modules modules_install:
-	+$(MAKE) -C $(KERNEL_SRC) M=$(M) DISPLAY_ROOT=$(display_root) \
+	+$(MAKE) -C $(KERNEL_SRC) KCFLAGS=-Wno-error=format M=$(M) DISPLAY_ROOT=$(display_root) \
 	    CONFIG_ARCH_PINEAPPLE=y CONFIG_DRM_MSM=m \
 	    KBUILD_EXTRA_SYMBOLS="$(display_symvers)" $@

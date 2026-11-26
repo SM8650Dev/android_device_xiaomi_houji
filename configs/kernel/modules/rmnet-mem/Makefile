@@ -5,4 +5,4 @@ override M := $(rmnet_mem_root)
 
 .PHONY: modules modules_install
 modules modules_install:
-	+$(MAKE) -C $(KERNEL_SRC) M=$(M) $@
+	+$(MAKE) -C $(KERNEL_SRC) KCFLAGS=-Wno-error=format M=$(M) $@

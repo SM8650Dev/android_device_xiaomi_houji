@@ -5,5 +5,5 @@ override M := $(spu_root)
 
 .PHONY: modules modules_install
 modules modules_install:
-	+$(MAKE) -C $(KERNEL_SRC) M=$(M) SPU_ROOT=$(spu_root) \
+	+$(MAKE) -C $(KERNEL_SRC) KCFLAGS=-Wno-error=format M=$(M) SPU_ROOT=$(spu_root) \
 	    CONFIG_ARCH_PINEAPPLE=y $@

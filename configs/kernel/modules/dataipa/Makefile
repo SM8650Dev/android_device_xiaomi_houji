@@ -6,7 +6,7 @@ override M := $(dataipa_root)
 
 .PHONY: modules modules_install
 modules modules_install:
-	+$(MAKE) -C $(KERNEL_SRC) M=$(M) DATAIPA_ROOT=$(dataipa_root) \
+	+$(MAKE) -C $(KERNEL_SRC) KCFLAGS=-Wno-error=format M=$(M) DATAIPA_ROOT=$(dataipa_root) \
 	    KBUILD_EXTRA_SYMBOLS=$(rmnet_mem_root)/Module.symvers \
 	    KCFLAGS="$(KCFLAGS) -I$(rmnet_mem_root) \
 	        -DGSI_TRACE_INCLUDE_PATH=$(dataipa_root)/drivers/platform/msm/gsi \

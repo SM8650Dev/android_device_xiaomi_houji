@@ -21,7 +21,7 @@ camera-header:
 	+$(MAKE) -C $(camera_root) cam_generated_h
 
 modules modules_install:
-	+$(MAKE) -C $(KERNEL_SRC) M=$(M) \
+	+$(MAKE) -C $(KERNEL_SRC) KCFLAGS=-Wno-error=format M=$(M) \
 	    CAMERA_KERNEL_ROOT=$(camera_root) KERNEL_ROOT=$(KERNEL_SRC) \
 	    CONFIG_ARCH_PINEAPPLE=y TARGET_SYNX_ENABLE=y \
 	    KBUILD_EXTRA_SYMBOLS="$(camera_symvers)" \

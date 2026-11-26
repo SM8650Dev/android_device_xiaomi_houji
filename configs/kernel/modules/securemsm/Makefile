@@ -5,5 +5,5 @@ override M := $(securemsm_root)
 
 .PHONY: modules modules_install
 modules modules_install:
-	+$(MAKE) -C $(KERNEL_SRC) M=$(M) SSG_MODULE_ROOT=$(securemsm_root) \
+	+$(MAKE) -C $(KERNEL_SRC) KCFLAGS=-Wno-error=format M=$(M) SSG_MODULE_ROOT=$(securemsm_root) \
 	    KCFLAGS="$(KCFLAGS) -DSMCINVOKE_TRACE_INCLUDE_PATH=$(securemsm_root)/smcinvoke" $@

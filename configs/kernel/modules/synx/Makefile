@@ -6,6 +6,6 @@ override M := $(synx_root)
 
 .PHONY: modules modules_install
 modules modules_install:
-	+$(MAKE) -C $(KERNEL_SRC) M=$(M) SYNX_ROOT=$(synx_root) \
+	+$(MAKE) -C $(KERNEL_SRC) KCFLAGS=-Wno-error=format M=$(M) SYNX_ROOT=$(synx_root) \
 	    CONFIG_ARCH_PINEAPPLE=y \
 	    KBUILD_EXTRA_SYMBOLS=$(mm_drivers_root)/hw_fence/Module.symvers $@

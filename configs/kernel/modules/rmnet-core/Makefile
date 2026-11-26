@@ -7,7 +7,7 @@ override M := $(rmnet_core_root)
 
 .PHONY: modules modules_install
 modules modules_install:
-	+$(MAKE) -C $(KERNEL_SRC) M=$(M) \
+	+$(MAKE) -C $(KERNEL_SRC) KCFLAGS=-Wno-error=format M=$(M) \
 	    KBUILD_EXTRA_SYMBOLS="$(dataipa_root)/Module.symvers $(rmnet_mem_root)/Module.symvers" \
 	    KCFLAGS="$(KCFLAGS) -DCONFIG_RMNET_LA_PLATFORM=1 \
 	        -DRMNET_TRACE_INCLUDE_PATH=$(rmnet_core_root) \

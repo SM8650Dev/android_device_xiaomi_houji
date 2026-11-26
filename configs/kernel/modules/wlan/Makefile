@@ -17,6 +17,6 @@ wlan_options := WLAN_ROOT=$(M) WLAN_COMMON_ROOT=cmn WLAN_COMMON_INC=$(M)/cmn \
 
 .PHONY: modules modules_install
 modules modules_install:
-	+$(MAKE) -C $(KERNEL_SRC) M=$(M) $(wlan_options) \
+	+$(MAKE) -C $(KERNEL_SRC) KCFLAGS=-Wno-error=format M=$(M) $(wlan_options) \
 	    KBUILD_EXTRA_SYMBOLS="$(dataipa_root)/Module.symvers $(wlan_root)/platform/Module.symvers" \
 	    KCFLAGS="$(KCFLAGS) -D__ANDROID_COMMON_KERNEL__ -DCONFIG_IPA_WDI_UNIFIED_API=1" $@

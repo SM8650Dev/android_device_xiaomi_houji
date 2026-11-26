@@ -8,7 +8,7 @@ graphics_symvers := $(mm_drivers_root)/hw_fence/Module.symvers \
 
 .PHONY: modules modules_install
 modules modules_install:
-	+$(MAKE) -C $(KERNEL_SRC) M=$(M) \
+	+$(MAKE) -C $(KERNEL_SRC) KCFLAGS=-Wno-error=format M=$(M) \
 	    CONFIG_ARCH_PINEAPPLE=y CONFIG_QCOM_KGSL=m \
 	    KERNEL_SRC=$(KERNEL_SRC) KGSL_PATH=$(graphics_root) \
 	    KBUILD_EXTRA_SYMBOLS="$(graphics_symvers)" $@

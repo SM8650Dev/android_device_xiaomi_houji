@@ -5,5 +5,5 @@ override M := $(mmrm_root)/driver
 
 .PHONY: modules modules_install
 modules modules_install:
-	+$(MAKE) -C $(KERNEL_SRC) M=$(M) MMRM_ROOT=$(mmrm_root) \
+	+$(MAKE) -C $(KERNEL_SRC) KCFLAGS=-Wno-error=format M=$(M) MMRM_ROOT=$(mmrm_root) \
 	    CONFIG_MSM_MMRM=y KCFLAGS="$(KCFLAGS) -include $(mmrm_root)/config/waipiommrmconf.h" $@
