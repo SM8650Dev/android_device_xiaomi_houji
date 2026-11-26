@@ -19,11 +19,26 @@ synaptics 触控源码已接入并编译验证；缺失模块的适用性分类�
 排除依据与逆向可行性评估见 [OS3.0.307 缺口分析](os307-gap-analysis.md)。
 
 
+## 2026-11-27 真机启动诊断
+
+MiCode 6.1.25 源码内核和模块配合同版国行 DTB/DTBO 已进入初始化向导，
+`sys.boot_completed=1`，显示颜色正常，电池、USB 和无线充电节点出现。
+此前源码 DT 缺少完整的 FastRPC context-bank、ADSP loader 等描述，
+导致 DSP/电源链异常及启动失败；仅补显示、MMRM 和 GPU 不足以完成启动。
+因此源码内核模式默认使用已提取的国行 DTB/DTBO 配套，Image 与模块构建路径保持不变。
+
+这次成功启动仍使用临时 eng init、完整 recovery 早期模块和 permissive，
+普通 userdebug 的 105 项早期模块配置尚待验证。触摸设备没有注册，
+日志包含 Synaptics SPI 接收缓冲区 DMA 映射失败；外设功能尚未全面验证。
+下文较早的编译与模块缺口记录保留为历史背景，不能代替本次运行结果。
+
 ## 源码内核接入
 
 `configs/kernel/source.mk` 使用 `kernel/xiaomi/houji`，依次合并 `gki_defconfig`、
 `vendor/pineapple_GKI.config`、`vendor/houji_GKI.config`，通过 Lineage kernel.mk
-构建 Image、DTB、DTBO，并把源码模块安装至 vendor ramdisk、recovery、vendor_dlkm 与 system_dlkm。
+构建 Image，并把源码模块安装至 vendor ramdisk、recovery、vendor_dlkm 与 system_dlkm。
+DTB/DTBO 默认打包同版国行 OS3.0.307 配套文件；设置
+`HOUJI_BUILD_DT_FROM_SOURCE=true` 才编译实验性的 MiCode DT。
 
 DTBO 使用 Lineage 默认的 `obj/DTBO_OBJ/arch/arm64/boot/dtbo.img` 中间路径，
 再由 Android 镜像规则复制并添加 AVB footer，生成最终的 `$(PRODUCT_OUT)/dtbo.img`。

@@ -11,3 +11,11 @@ The standalone lists in this directory and controlled prebuilt fallback
 wrappers belong to the MiCode source path. They were audited against Global
 `OS3.0.305.0.WNCMIXM`. The 6.1.25 source release still needs external driver
 and KMI work; missing module checks remain enabled. See `docs/dev/bringup.md`.
+
+Source mode builds Image and its module set while packaging the matched CN
+OS3.0.307 DTB/DTBO pair by default. Incomplete MiCode device descriptions
+prevent Android startup; the matched pair has reached Setup Wizard on houji
+with the source 6.1.25 kernel. Touch is still under investigation, and the
+ordinary userdebug ramdisk must be validated separately from the eng test.
+Set `HOUJI_BUILD_DT_FROM_SOURCE=true` only for source-DTS bring-up. This switch
+does not select the stock kernel or change module provenance.
