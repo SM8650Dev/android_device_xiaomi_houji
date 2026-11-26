@@ -1,5 +1,4 @@
 msm_sysstats.ko
-lb.ko
 crc-itu-t.ko
 msm_show_resume_irq.ko
 mhi.ko
@@ -55,7 +54,7 @@ msm_performance.ko
 wcd_usbss_i2c.ko
 sysmon_subsystem_stats.ko
 cdsprm.ko
-fsa4480-i2c.ko
+fsa4480.ko
 adsp_sleepmon.ko
 panel_event_notifier.ko
 dmesg_dumper.ko
@@ -65,8 +64,6 @@ qti-fixed-regulator.ko
 qcom_pm8008-regulator.ko
 qpnp-lcdb-regulator.ko
 qpnp-amoled-regulator.ko
-wl2866d.ko
-wl28661d.ko
 qti-ocp-notifier.ko
 hvc_gunyah.ko
 msm_geni_serial.ko
@@ -75,8 +72,6 @@ qcom_iommu_debug.ko
 drm_dp_aux_bus.ko
 drm_display_helper.ko
 lt9611uxc.ko
-perf_helper.ko
-xiaomi_wifi_gpio.ko
 qseecom_proxy.ko
 sg.ko
 spi-msm-geni.ko
@@ -119,17 +114,11 @@ qti_userspace_cdev.ko
 max31760_fan.ko
 msm_lmh_dcvs.ko
 thermal_config.ko
-gpu_dump_skip_cdev.ko
-mi_thermal_interface.ko
 qcom_edac.ko
 qcom-cpufreq-hw-debug.ko
 qcom_lpm.ko
 leds-qti-flash.ko
 leds-qti-tri-led.ko
-mi_mempool.ko
-proc_exit.ko
-mi_wmark.ko
-binder_prio.ko
 qcom_pil_info.ko
 rproc_qcom_common.ko
 qcom_q6v5.ko
@@ -150,11 +139,6 @@ qcom-spmi-adc5-gen3.ko
 qcom-vadc-common.ko
 qti-glink-adc.ko
 nvmem_qfprom.ko
-mpam_arch.ko
-mpam_policy.ko
-binder_gki.ko
-speed_touch.ko
-powersave.ko
 ofpart.ko
 chipreg.ko
 block2mtd.ko
@@ -192,10 +176,6 @@ cfg80211.ko
 mac80211.ko
 qrtr-smd.ko
 qrtr-mhi.ko
-sla.ko
-miwill.ko
-minet.ko
-miicmpfilter.ko
 qca_cld3_kiwi_v2.ko
 cnss2.ko
 icnss2.ko
@@ -219,11 +199,8 @@ swr_ctrl_dlkm.ko
 snd_event_dlkm.ko
 wcd_core_dlkm.ko
 mbhc_dlkm.ko
-typec_analog_acc_dlkm.ko
 wcd9xxx_dlkm.ko
 stub_dlkm.ko
-cs35l41_dlkm.ko
-sia91xx_tuning_dlkm.ko
 machine_dlkm.ko
 swr_haptics_dlkm.ko
 hdmi_dlkm.ko
@@ -250,7 +227,6 @@ smcinvoke_dlkm.ko
 tz_log_dlkm.ko
 synx-driver.ko
 ipclite.ko
-ubwcp.ko
 btpower.ko
 bt_fm_slim.ko
 synaptics_tcm_ts.ko
@@ -284,11 +260,8 @@ swr_ctrl_dlkm.ko
 snd_event_dlkm.ko
 wcd_core_dlkm.ko
 mbhc_dlkm.ko
-typec_analog_acc_dlkm.ko
 wcd9xxx_dlkm.ko
 stub_dlkm.ko
-cs35l41_dlkm.ko
-sia91xx_tuning_dlkm.ko
 machine_dlkm.ko
 swr_haptics_dlkm.ko
 hdmi_dlkm.ko
@@ -326,8 +299,6 @@ rmnet_wlan.ko
 msm_drm.ko
 frpc-adsprpc.ko
 cdsp-loader.ko
-msm-eva.ko
-hardwareinfo.ko
 msm_ext_display.ko
 sync_fence.ko
 msm_hw_fence.ko
@@ -345,6 +316,5 @@ spcom.ko
 spss_utils.ko
 synx-driver.ko
 ipclite.ko
-ubwcp.ko
 msm_video.ko
 msm_kgsl.ko
