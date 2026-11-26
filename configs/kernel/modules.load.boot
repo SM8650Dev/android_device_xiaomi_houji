@@ -3,7 +3,6 @@ sched-walt.ko
 sched-penalty.ko
 qcom_ipc_logging.ko
 zsmalloc.ko
-cpq.ko
 qcom-pdc.ko
 phy-qcom-ufs.ko
 phy-qcom-ufs-qmp-v4-pineapple.ko
@@ -101,7 +100,6 @@ qnoc-pineapple.ko
 qnoc-qos.ko
 icc-debug.ko
 icc-test.ko
-ufs_ffu.ko
 dump_display.ko
 qrtr.ko
 qrtr-gunyah.ko
