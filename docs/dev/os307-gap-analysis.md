@@ -123,6 +123,17 @@ CRC 的少数模块（miev/nxp-nci/spcom/spss_utils/btpower/bt_fm_slim）。
    stock 为 6.1.138——需在真机 `uname -r` 上最终确认（影响受控 fallback 评估）。
 
 
+## load list 终态（数据驱动验证）
+
+boot/vendor/recovery/system 四张清单已全部对照"实际构建产出的 442 个 .ko"逐条核销，
+remaining entries 100% 有对应构建产物。最终移除的条目（均无源码且无替代）：
+cpq、ufs_ffu、millet 全系、migt、mpam_arch/mpam_policy、binder_gki/binder_prio、
+speed_touch、powersave、proc_exit、mi_wmark、mi_mempool、mi_thermal_interface、
+perf_helper、lb、wl2866d/wl28661d、xiaomi_wifi_gpio、gpu_dump_skip_cdev、
+hardwareinfo、sia91xx_tuning、typec_analog_acc、msm-eva、cs35l41_dlkm（走主线别名）、
+ubwcp（内核 bool 非 tristate）。fsa4480 修正为主线模块名 fsa4480.ko。
+若真机发现具体功能缺失，按此清单反向补源码即可。
+
 ## load list 更新记录（OS3.0.307 对齐）
 
 - `modules.load.boot`/`recovery`：移除 mpbe、mi_power、miev、mi_memory、
