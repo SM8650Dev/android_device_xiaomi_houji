@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Opt-in source kernel configuration; bring-up defaults to the matched stock bundle.
+# Source kernel configuration; the matched stock bundle remains available as a fallback.
 
 # Kernel: build the MiCode release rather than copying a prebuilt Image.
 TARGET_KERNEL_SOURCE := kernel/xiaomi/houji
@@ -13,7 +13,7 @@ TARGET_KERNEL_CLANG_VERSION := r547379
 KERNEL_NO_GCC := true
 TARGET_KERNEL_ADDITIONAL_FLAGS := LLVM=1 LLVM_IAS=1 DTC_FLAGS=-@
 TARGET_KERNEL_EXT_MODULE_ROOT := $(DEVICE_PATH)/configs/kernel/modules
-TARGET_KERNEL_EXT_MODULES := stock securemsm wlan-platform rmnet-mem dataipa rmnet-core rmnet-ext wlan mmrm mm-drivers synx display dsp camera stock-extra
+TARGET_KERNEL_EXT_MODULES := stock securemsm wlan-platform rmnet-mem dataipa rmnet-core rmnet-ext wlan mmrm mm-drivers synx display graphics video audio dsp camera touch xiaomi-touch stock-extra
 
 # Dtb/o
 TARGET_KERNEL_DTB := dtbs

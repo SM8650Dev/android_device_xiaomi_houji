@@ -64,8 +64,6 @@ qcom_iommu_util.ko
 iommu-logger.ko
 qti-regmap-debugfs.ko
 zram.ko
-mpbe.ko
-mi_power.ko
 hwid.ko
 qcom-i2c-pmic.ko
 qcom-spmi-pmic.ko
@@ -85,7 +83,6 @@ ufs_qcom.ko
 ufshcd-crypto-qti.ko
 qcom_scmi_vendor.ko
 qcom-scm.ko
-miev.ko
 qcom-ipcc.ko
 msm_qmp.ko
 qcom_hwspinlock.ko
@@ -104,16 +101,7 @@ qnoc-pineapple.ko
 qnoc-qos.ko
 icc-debug.ko
 icc-test.ko
-mi_memory.ko
 ufs_ffu.ko
 dump_display.ko
-io_monitor.ko
-mi_schedule.ko
-metis.ko
-mist.ko
-rt_mod.ko
 qrtr.ko
 qrtr-gunyah.ko
-bootinfo.ko
-debug_ext.ko
-swinfo.ko

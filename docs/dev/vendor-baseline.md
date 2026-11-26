@@ -2,7 +2,7 @@
 
 当前默认基线为用户提供的 Xiaomi 14 国行完整 Fastboot 包
 `OS3.0.307.0.WNCCNXM`，硬件型号 `23127PN0CC`。houji 与
-sm8650-common 的用户空间文件、固件及默认原厂内核均从同一包提取。
+sm8650-common 的用户空间文件、固件及原厂内核回退材料均从同一包提取。
 
 原始 `super.img` SHA-256：
 `6866956b2cae1bc286edeb56b5271d33580f561ffaef8adfdad932b520ea3ce2`。
@@ -13,7 +13,7 @@ sm8650-common 的用户空间文件、固件及默认原厂内核均从同一包
 | --- | --- |
 | 用户空间文件 | 3,192（houji 1,588，common 1,604） |
 | Fastboot 固件 | 21，包含同版 modem / modemfirmware |
-| 默认原厂内核 | 6.1.138-android14-11-g0c3d559bcd85-ab14529422 |
+| 原厂回退内核 | 6.1.138-android14-11-g0c3d559bcd85-ab14529422 |
 | vendor ramdisk 模块 | 340 |
 | vendor_dlkm 模块 | 314 |
 | system_dlkm 模块 | 60，保留版本目录 |
@@ -22,8 +22,8 @@ sm8650-common 的用户空间文件、固件及默认原厂内核均从同一包
 
 国行包的内核与此前 Global 6.1.157 不同，因此连同 Image、DTB、DTBO、
 ramdisk/DLKM 模块及加载元数据整套更新。国行多出的 `tango32.ko` 一并
-按原厂打包。源代码内核及早期 Global 模块审计材料属于可选开发路径；
-默认模式使用 `vendor/xiaomi/houji/kernel/stock/` 的上述国行配套。
+按原厂打包。MiCode 源码路径当前默认启用；上述国行配套保留在
+`vendor/xiaomi/houji/kernel/stock/` 作为回退模式，早期 Global 模块审计材料仅用于源码移植参考。
 
 国行相机的 wide_ii 和 tele_ii 模组配置及调校文件均已纳入清单。
 既有 wide/tele 变体继续按原厂配置探测；本轮不修改 EEPROM 校验或校准。

@@ -1,12 +1,11 @@
-# 原厂内核优先的系统 bring-up
+# 原厂内核回退与提取
 
-## 默认方案
+## 原厂内核回退方案
 
-使用国行 `OS3.0.307.0.WNCCNXM` 的同套内核、DTB、DTBO 和模块构建
-LineageOS；MiCode 6.1.25 源码及外置驱动移植保留为可选开发路径。
-默认选择在 `configs/kernel/mode.mk`：
-`HOUJI_BUILD_KERNEL_FROM_SOURCE ?= false`。要继续源码移植时将该默认值改为
-`true`，并使用干净的产品输出，防止旧 .ko 或启动镜像混入。
+当前 `configs/kernel/mode.mk` 默认启用 MiCode 源码内核：
+`HOUJI_BUILD_KERNEL_FROM_SOURCE ?= true`。需要回到同版国行
+`OS3.0.307.0.WNCCNXM` 的同套内核、DTB、DTBO 和模块时，将该默认值改为
+`false`，并使用干净的产品输出，防止旧 .ko 或启动镜像混入。
 
 原厂材料位于 `vendor/xiaomi/houji/kernel/stock/`：
 

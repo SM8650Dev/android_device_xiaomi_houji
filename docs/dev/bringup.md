@@ -3,19 +3,23 @@
 ## 当前基线
 
 - Android 主树、houji、sm8650-common：`lineage-23.2`。
-- Vendor：用户提供的国行 `OS3.0.307.0.WNCCNXM` 完整 Fastboot 包；设备、common、固件及默认原厂内核统一提取，见 [国行基线](vendor-baseline.md)。
+- Vendor：用户提供的国行 `OS3.0.307.0.WNCCNXM` 完整 Fastboot 包；设备、common、固件及原厂内核回退材料统一提取，见 [国行基线](vendor-baseline.md)。
 - 基带：`modem` 与 `modemfirmware` 来自同版国行包，原因与验证方法见 [基带说明](radio-firmware.md)。
 - Vendor 安全补丁：`2026-08-01`，使用国行原厂声明。内核安全补丁不据此升级，仍需核查实际源码补丁。
 - 内核源码：MiCode `shennong-u-oss`，当前为 `6.1.25`；原始提交 `317e609aa4fb`。
-- 默认原厂内核：`6.1.138-android14-11-g0c3d559bcd85-ab14529422`。
+- 原厂回退内核：`6.1.138-android14-11-g0c3d559bcd85-ab14529422`。
 
-## 当前优先级：先构建系统
+## 当前内核模式
 
-默认使用同版国行 ROM 的完整原厂内核配套；MiCode 源码移植保留为可选模式。
+当前默认启用 MiCode 源码内核路径；同版国行 ROM 的完整原厂内核配套保留为回退方案。
 模式选择、重提取、模块目录与构建方法见 [原厂内核 bring-up](stock-kernel.md)。
-下文源码内核的编译结果和缺口属于保留的移植路径，不代表默认预编译模式的状态。
+下文源码内核的编译结果和缺口代表当前源码模式状态；产品打包仍受外置模块缺口阻塞。
+OS3.0.307 对齐的最新进展：音频框架（33 个）、msm_video、msm_kgsl 与
+synaptics 触控源码已接入并编译验证；缺失模块的适用性分类、小米私有框架的
+排除依据与逆向可行性评估见 [OS3.0.307 缺口分析](os307-gap-analysis.md)。
 
-## 源码内核接入（可选）
+
+## 源码内核接入
 
 `configs/kernel/source.mk` 使用 `kernel/xiaomi/houji`，依次合并 `gki_defconfig`、
 `vendor/pineapple_GKI.config`、`vendor/houji_GKI.config`，通过 Lineage kernel.mk
@@ -120,7 +124,7 @@ m bacon
 ```
 
 目前产品配置解析、内核配置生成、完整 Image/modules、dtbs 和模块安装均通过。
-源码模式的 Lineage 产品内核打包仍被缺失模块阻塞；默认原厂模式见 stock-kernel.md。完整 ROM 编译和真机启动尚未通过，仍需解决 vendor 接口差异。
+源码模式的 Lineage 产品内核打包仍被缺失模块阻塞；原厂回退模式见 stock-kernel.md。完整 ROM 编译和真机启动尚未通过，仍需解决 vendor 接口差异。
 
 ## WLAN、IPA 与 RMNET 外部模块接入
 

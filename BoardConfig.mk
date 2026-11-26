@@ -12,7 +12,7 @@ include device/xiaomi/sm8650-common/BoardConfigCommon.mk
 # Display
 TARGET_SCREEN_DENSITY := 440
 
-# Kernel: use a matched stock bundle until source driver bring-up is complete.
+# Kernel: source mode is enabled by default; the matched stock bundle remains available as a fallback.
 include $(DEVICE_PATH)/configs/kernel/mode.mk
 ifeq ($(HOUJI_BUILD_KERNEL_FROM_SOURCE),true)
 include $(DEVICE_PATH)/configs/kernel/source.mk
