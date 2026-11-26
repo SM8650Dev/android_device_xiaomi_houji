@@ -115,6 +115,10 @@ def main():
 
     verified = []
     exported = []
+    if not manifest["modules"]:
+        print("Stock module manifest is empty; nothing to verify or stage.")
+        return
+
     for entry in manifest["modules"]:
         path = args.manifest.parent / entry["file"]
         if path.name != entry["file"] or path.suffix != ".ko":
