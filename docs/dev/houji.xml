@@ -19,7 +19,7 @@
   <project name="SM8650Dev/android_kernel_xiaomi_houji-dsp-kernel" path="kernel/xiaomi/houji-modules/dsp-kernel" remote="houji-github" revision="lineage-23.2" />
   <project name="SM8650Dev/android_kernel_xiaomi_houji-bt-kernel" path="kernel/xiaomi/houji-modules/bt-kernel" remote="houji-github" revision="lineage-23.2" />
   <project name="SM8650Dev/android_kernel_xiaomi_houji-touch" path="kernel/xiaomi/houji-modules/houji-touch" remote="houji-github" revision="lineage-23.2" />
-  <project name="SM8650Dev/android_kernel_xiaomi_houji-oneplus-sm8650" path="kernel/xiaomi/houji-modules/oneplus-sm8650" remote="houji-github" revision="lineage-23.2" />
+  <project name="SM8650Dev/android_kernel_xiaomi_houji-multimedia" path="kernel/xiaomi/houji-modules/oneplus-sm8650" remote="houji-github" revision="lineage-23.2" />
   <project name="SM8650Dev/android_device_xiaomi_houji" path="device/xiaomi/houji" remote="houji-github" revision="lineage-23.2" />
   <project name="SM8650Dev/android_device_xiaomi_sm8650-common" path="device/xiaomi/sm8650-common" remote="houji-github" revision="lineage-23.2" />
   <project name="SM8650Dev/android_vendor_xiaomi_houji" path="vendor/xiaomi/houji" remote="houji-github" revision="lineage-23.2" />

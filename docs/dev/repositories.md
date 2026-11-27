@@ -31,7 +31,7 @@
 | 14 | `git@github.com:SM8650Dev/android_kernel_xiaomi_houji-dsp-kernel.git` | `kernel/xiaomi/houji-modules/dsp-kernel` | DSP 驱动 |
 | 15 | `git@github.com:SM8650Dev/android_kernel_xiaomi_houji-bt-kernel.git` | `kernel/xiaomi/houji-modules/bt-kernel` | 蓝牙驱动 |
 | 16 | `git@github.com:SM8650Dev/android_kernel_xiaomi_houji-touch.git` | `kernel/xiaomi/houji-modules/houji-touch` | TCM2 / Xiaomi THP 触摸 |
-| 17 | `git@github.com:SM8650Dev/android_kernel_xiaomi_houji-oneplus-sm8650.git` | `kernel/xiaomi/houji-modules/oneplus-sm8650` | 音频、GPU、视频及 GPU DTS |
+| 17 | `git@github.com:SM8650Dev/android_kernel_xiaomi_houji-multimedia.git` | `kernel/xiaomi/houji-modules/oneplus-sm8650` | 音频、GPU、视频及 GPU DTS |
 | 18 | `git@github.com:SM8650Dev/android_device_xiaomi_houji.git` | `device/xiaomi/houji` | houji 产品配置及模块构建封装 |
 | 19 | `git@github.com:SM8650Dev/android_device_xiaomi_sm8650-common.git` | `device/xiaomi/sm8650-common` | SM8650 公共设备配置 |
 | 20 | `git@github.com:SM8650Dev/android_vendor_xiaomi_houji.git` | `vendor/xiaomi/houji` | houji 专有文件及配套 DTB/DTBO |
@@ -42,6 +42,9 @@
 `android_kernel_xiaomi_houji-modules` 总源码仓库**。这里的 `touch` 仍保留它原有
 Git 仓库的完整目录布局，不把子目录重新导入成无历史的新仓库；`oneplus-sm8650`
 同时提供音频、GPU、视频和 GPU DTS，不再拆成四份。
+发布仓库名为 `android_kernel_xiaomi_houji-multimedia`。`oneplus-sm8650` 是现有
+检出目录名和来源标记，manifest 的 path 映射使它无需与 GitHub 仓库同名；原始
+OnePlusOSS 上游及 Git 历史继续保留。
 
 ## 不需要新建组织仓库的直接上游依赖
 
