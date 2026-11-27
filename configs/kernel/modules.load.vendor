@@ -229,13 +229,7 @@ synx-driver.ko
 ipclite.ko
 btpower.ko
 bt_fm_slim.ko
-synaptics_tcm_ts.ko
-synaptics_tcm_device.ko
-synaptics_tcm_reflash.ko
-synaptics_tcm_recovery.ko
-synaptics_tcm_zeroflash.ko
-synaptics_tcm_testing.ko
-synaptics_tcm_diagnostics.ko
+synaptics_tcm2.ko
 xiaomi_touch.ko
 qca_cld3_kiwi_v2.ko
 cnss2.ko

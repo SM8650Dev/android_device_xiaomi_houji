@@ -13,5 +13,10 @@
     "repository": "nian0114/android_vendor_xiaomi_houji",
     "target_path": "vendor/xiaomi/houji",
     "branch": "lineage-23.2"
+  },
+  {
+    "repository": "onelots/android_kernel_xiaomi_sm8650-modules",
+    "target_path": "kernel/xiaomi/houji-modules/houji-touch",
+    "branch": "dee2cc21e4e522f9d0ba1cb13ff491160ca54151"
   }
 ]
