@@ -201,6 +201,8 @@ wcd_core_dlkm.ko
 mbhc_dlkm.ko
 wcd9xxx_dlkm.ko
 stub_dlkm.ko
+cs35l41_dlkm.ko
+cs35l43_dlkm.ko
 machine_dlkm.ko
 swr_haptics_dlkm.ko
 hdmi_dlkm.ko
@@ -256,6 +258,8 @@ wcd_core_dlkm.ko
 mbhc_dlkm.ko
 wcd9xxx_dlkm.ko
 stub_dlkm.ko
+cs35l41_dlkm.ko
+cs35l43_dlkm.ko
 machine_dlkm.ko
 swr_haptics_dlkm.ko
 hdmi_dlkm.ko
