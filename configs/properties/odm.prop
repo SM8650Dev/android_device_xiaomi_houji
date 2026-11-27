@@ -27,3 +27,6 @@ ro.product.marketname=Xiaomi 14
 
 # USB
 vendor.usb.product_string=Xiaomi 14
+
+# Screen-off fingerprint gesture sensor
+ro.vendor.sensors.xiaomi.udfps=true

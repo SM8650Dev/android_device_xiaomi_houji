@@ -6,3 +6,8 @@
 on post-fs && property:ro.boot.hwc=CN
     # Remove euicc stuffs on CN Variant
     mount none /dev/null /odm/overlay/HoujiEuiccOverlay.apk bind
+
+# The sensor sub-HAL enables the one-shot gesture when SystemUI listens for FOD.
+on boot
+    chown system system /sys/class/touch/touch_dev/fod_longpress_gesture_enabled
+    chmod 0660 /sys/class/touch/touch_dev/fod_longpress_gesture_enabled
