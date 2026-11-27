@@ -14,8 +14,9 @@ and KMI work; missing module checks remain enabled. See `docs/dev/bringup.md`.
 
 Source mode builds Image and its module set while packaging the matched CN
 OS3.0.307 DTB/DTBO pair by default. Incomplete MiCode device descriptions
-prevent Android startup; the matched pair has reached Setup Wizard on houji
-with the source 6.1.25 kernel. Touch is still under investigation, and the
-ordinary userdebug ramdisk must be validated separately from the eng test.
+prevent Android startup. The matched pair boots the source 6.1.25 kernel with
+the ordinary 105-module userdebug ramdisk, enforcing SELinux and secure ADB.
+Houji TCM2/Xiaomi THP restores physical touch; the CN N3 panel ID fix removes
+false ESD recovery and screen flicker. See docs/dev/houji-touch.md and bringup.md.
 Set `HOUJI_BUILD_DT_FROM_SOURCE=true` only for source-DTS bring-up. This switch
 does not select the stock kernel or change module provenance.

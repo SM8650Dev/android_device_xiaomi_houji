@@ -13,7 +13,7 @@
 
 当前默认启用 MiCode 源码内核路径；同版国行 ROM 的完整原厂内核配套保留为回退方案。
 模式选择、重提取、模块目录与构建方法见 [原厂内核 bring-up](stock-kernel.md)。
-下文源码内核的编译结果和缺口代表当前源码模式状态；产品打包仍受外置模块缺口阻塞。
+普通 userdebug 整包构建、真机开机、显示与基础触摸已验证；下文较早的模块缺口保留为历史记录。
 OS3.0.307 对齐的最新进展：音频框架（33 个）、msm_video、msm_kgsl 与
 synaptics 触控源码已接入并编译验证；缺失模块的适用性分类、小米私有框架的
 排除依据与逆向可行性评估见 [OS3.0.307 缺口分析](os307-gap-analysis.md)。
@@ -27,9 +27,23 @@ MiCode 6.1.25 源码内核和模块配合同版国行 DTB/DTBO 已进入初始�
 导致 DSP/电源链异常及启动失败；仅补显示、MMRM 和 GPU 不足以完成启动。
 因此源码内核模式默认使用已提取的国行 DTB/DTBO 配套，Image 与模块构建路径保持不变。
 
-这次成功启动仍使用临时 eng init、完整 recovery 早期模块和 permissive，
-普通 userdebug 的 105 项早期模块配置尚待验证。触摸设备没有注册，
-日志包含 Synaptics SPI 接收缓冲区 DMA 映射失败；外设功能尚未全面验证。
+普通 userdebug 的 105 项早期模块配置已完成开机验证：`sys.boot_completed=1`、
+`Enforcing`、`ro.adb.secure=1`。原始 init、vendor RC 与 system_ext 属性已按备份
+逐字节恢复，临时 eng adbd、库和日志配置均已移除；USB 调试由用户开启并正常授权。
+
+触摸最终使用匹配 houji 的 Synaptics TCM2 与完整 Xiaomi THP 源码，连接现有国行
+算法服务，已采集实际按下、移动和抬起事件，用户确认点击和滑动正常。
+通用 TCM1 参考驱动只能收到 0xc0 原始帧，不能替代 THP 输入链路；见
+[触摸接入](houji-touch.md)。
+
+另修复国行 N3 面板 ID `0x4e3300420d0a` 未被 MiCode 识别的问题。识别失败会错误
+使用相等比较规则，拒绝正常状态值 0x00（N3 的阈值为 0x08），每五秒触发一次
+PANEL_DEAD 与灭屏恢复。新增 ID 映射后采用既有 N3 检查规则，周期性误恢复日志消失，
+用户确认屏幕稳定。ESD 检查保持启用，见显示源码仓库 `docs/dev/houji-panel-id.md`。
+
+真机 B 槽模块镜像为适配现有大小，仅收紧生成镜像的空闲空间；文件系统和 AVB
+哈希树检查通过，显示/触摸模块内容与标准产品镜像逐字节一致，整分区回读哈希匹配。
+标准 OTA 保留正常动态分区打包。相机、NFC 等还有独立异常日志，其他外设尚未完整验证。
 下文较早的编译与模块缺口记录保留为历史背景，不能代替本次运行结果。
 
 ## 源码内核接入
@@ -40,7 +54,7 @@ MiCode 6.1.25 源码内核和模块配合同版国行 DTB/DTBO 已进入初始�
 DTB/DTBO 默认打包同版国行 OS3.0.307 配套文件；设置
 `HOUJI_BUILD_DT_FROM_SOURCE=true` 才编译实验性的 MiCode DT。
 
-DTBO 使用 Lineage 默认的 `obj/DTBO_OBJ/arch/arm64/boot/dtbo.img` 中间路径，
+实验性源码 DT 分支的 DTBO 使用 Lineage 默认的 `obj/DTBO_OBJ/arch/arm64/boot/dtbo.img` 中间路径，
 再由 Android 镜像规则复制并添加 AVB footer，生成最终的 `$(PRODUCT_OUT)/dtbo.img`。
 `BOARD_PREBUILT_DTBOIMAGE` 不能指向最终输出，否则会形成 Ninja 自依赖，
 且内核生成规则会覆盖镜像复制和 AVB 签名规则。
@@ -63,9 +77,9 @@ Image 保持源码编译；仅对逐项验证的原厂模块启用受控回退�
 已保留 `CONFIG_WERROR=y`、CFI 和模块版本检查，修正原始代码中的类型/格式错误，
 完整 `Image modules`、`dtbs` 和 `modules_install` 均已通过。
 
-## 编译结果与后续阻塞
+## 早期编译结果与阻塞记录
 
-**源码内核已经编译通过；当前仍不是经过验证的可刷机版本。**
+以下记录为早期编译阶段快照；当前普通启动与触摸验证结果见上文。
 
 官方发布原来缺少的 `drivers/misc/hwid` 已恢复真实实现，并移除了该目录的 Git 忽略规则。
 实现有固定的公开来源，按国际版 stock 模块校准 houji 项目号、参数、位域和 sysfs 接口；
@@ -134,12 +148,12 @@ enrollment 和 SoterService 应用及专用 enrollment 文件。使用同版
 source build/envsetup.sh
 lunch lineage_houji-bp4a-userdebug
 m kernel
-# 完成内核与外置模块移植后再执行：
+# 完整产品打包：
 m bacon
 ```
 
 目前产品配置解析、内核配置生成、完整 Image/modules、dtbs 和模块安装均通过。
-源码模式的 Lineage 产品内核打包仍被缺失模块阻塞；原厂回退模式见 stock-kernel.md。完整 ROM 编译和真机启动尚未通过，仍需解决 vendor 接口差异。
+源码模式的 Lineage 内核打包和完整 ROM 构建已通过，普通 userdebug 真机开机、显示与基础触摸已验证；仍需继续核查其他 vendor 硬件接口。原厂回退模式见 stock-kernel.md。
 
 ## WLAN、IPA 与 RMNET 外部模块接入
 

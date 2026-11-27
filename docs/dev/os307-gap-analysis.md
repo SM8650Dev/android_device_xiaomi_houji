@@ -78,8 +78,8 @@ proc_exit、rt_mod、lb、speed_touch、sla、minet、miwill、miicmpfilter、ha
 
 | 模块 | 硬件 | 来源路径 |
 | --- | --- | --- |
-| synaptics_tcm2 | 触控（spi，dtbo 证实） | **已编译验证**：qcs8550 参考驱动（Qualcomm 开源，LineageOS 镜像 `android_kernel_ayn_qcs8550-modules`），本地 `houji-modules/reference-qcs8550`；完成 6.1 移植（spi_delay/unlocked_ioctl/remove void/fallthrough）+ SPI 总线通用入口补齐 + 上游多模块拆分（core/spi/touch 合成 `synaptics_tcm_ts.ko`，device/reflash/recovery/zeroflash/testing/diagnostics 各为独立 .ko，depmod 自动排序）；已加 wrapper `modules/touch` 并接入 `source.mk`。**待办**：与 `xiaomi_touch` 特性层对接（fod/手势/游戏模式），DT fod 参数解析 |
-| xiaomi_touch | 触控特性抽象层 | LineageOS 开源重写版（gerrit 458368，sm8550 已合并），本地 `houji-modules/reference-sm8550` 已稀疏取回；移植粘合待做 |
+| synaptics_tcm2 | 触控（spi，dtbo 证实） | **普通 userdebug 真机已验证基础触控**：使用固定 onelots sm8650 模块源码的 houji TCM2/THP profile；编译、modpost、BTF 和实际点击/滑动通过。先前 qcs8550 TCM1 方案只收到 0xc0 原始帧，已退出当前构建，见 [触摸接入](houji-touch.md)。 |
+| xiaomi_touch | 触控与 THP 用户态接口 | 与 TCM2 同源构建完整 Xiaomi THP 框架，raw-data mmap/ioctl 与原厂算法坐标回注已验证；此前仅特性抽象层的重写版不满足本机 THP 协议。FOD/手势/游戏模式仍需专项验证。 |
 | stm_nfc_i2c + stm_st54se_gpio | NFC | **维持剔除**：stock dtbo 二进制内无 st54/st21nfc 节点字符串（`out/houji-dtbo-validation.img` 全镜像扫描证实），源码 DT 亦无匹配；stock load list 属通用打包残留。houji 实际 NFC 通路待真机确认（见末尾真机清单） |
 | msm-eva | CV DSP | eva-kernel 源码待定位（codelinaro）；**非相机核心路径**——msm-camera 栈不依赖 eva，影响仅限 CV 加速特性（人像分割等），缺失不阻塞相机基本功能 |
 | fsa4480-i2c | Type-C 音频切换 | 内核已有 `drivers/usb/typec/mux/fsa4480.c`；`CONFIG_TYPEC_MUX_FSA4480=m` 已加入 houji_GKI.config 且 olddefconfig 合并验证通过（依赖 I2C/REGMAP_I2C 均=y） |
@@ -112,18 +112,17 @@ CRC 的少数模块（miev/nxp-nci/spcom/spss_utils/btpower/bt_fm_slim）。
    `CONFIG_NFC/CONFIG_NFC_NCI/CONFIG_NFC_NXP_NCI/CONFIG_NFC_NXP_NCI_I2C=m`。
    剩余问题：DT 节点是否在 base dtb（dtbo 只含 overlay，扫描不到不代表硬件
    不存在），需真机确认绑定：`ls /sys/bus/nfc/devices`、dmesg 中 nci 探针。
-2. **触控 firmware 更新路径**：synaptics 开源驱动的 reflash/zeroflash 流程依赖
-   固件镜像位置，需确认真机 boot 时 touch IC 是否需要 boot 阶段刷写。
-3. **fod（屏下指纹）联动**：xiaomi_touch 框架已编译，但 synaptics 侧的
-   xiaomi_touch_interface 回调（game mode/fod/gesture 的 TCM vendor 命令映射）
-   尚未实现——基础触控不受影响，fod 解锁 UX 需要实机调试。
+2. **触控 firmware 更新路径**：当前 TCM2 按匹配国行 DT 命名使用 ODM 固件，
+   应用固件识别与基础触控通过；自动升级、恢复和回滚流程尚未专项验证。
+3. **fod（屏下指纹）联动**：完整 Xiaomi THP 与 TCM2 接口已接入，
+   基础触控通过；FOD、手势和游戏模式仍需实机专项验证。
 4. **cs35l41 machine 链接**：驱动已启用，ASoC machine driver 对 cs35l41 的
    codec 链接是否在 audio-kernel 的 machine_dlkm 中生效需运行时验证。
 5. **stock 内核版本矛盾**：synaptics_tcm2.ko vermagic 显示 6.1.68 而此前报告
    stock 为 6.1.138——需在真机 `uname -r` 上最终确认（影响受控 fallback 评估）。
 
 
-## load list 终态（数据驱动验证）
+## load list 早期核销记录（历史快照）
 
 boot/vendor/recovery/system 四张清单已全部对照"实际构建产出的 442 个 .ko"逐条核销，
 remaining entries 100% 有对应构建产物。最终移除的条目（均无源码且无替代）：
@@ -141,9 +140,9 @@ ubwcp（内核 bool 非 tristate）。fsa4480 修正为主线模块名 fsa4480.k
   （小米私有框架，源码栈无引用、官方未发布；保留内核树内的 hwid、dump_display）
 - `modules.load.vendor`：移除 millet_core/pkg/hs/binder/sig/oem_cgroup、migt、
   wcd937x/wcd9378 系列（dtbo 实锤 houji 用 wcd939x+wsa884x+cs35l41）；
-  `synaptics_tcm2.ko` 替换为上游拆分模块组（synaptics_tcm_ts + device/reflash/
-  recovery/zeroflash/testing/diagnostics）
+  早期将 `synaptics_tcm2.ko` 替换为通用 TCM1 拆分组；2026-11-27 真机证明
+  该组不支持本机 THP 帧协议，现改回真实 houji `synaptics_tcm2.ko` 与同源 xiaomi_touch
 - stock 受控 fallback 清单（OS3.0.305）中 miev.ko 条目待复审：源码栈无引用者
   理论上可移除，但需确认无隐藏 modprobe 依赖后单独处理
-- 整包端到端构建验证（含 modules_install 汇总、depmod 无未解析符号）仍为待办；
-  单模块 install 流程已在触控组验证（install 到 extra/ 且 depmod 正常生成）
+- 整包端到端构建、modules_install、依赖检查及普通 userdebug 开机已通过；
+  基础触控和显示通过不代表其他外设已全部完成运行验证

@@ -15,8 +15,13 @@ are no longer selected. See the touch source repository's
 `docs/dev/houji-standalone.md` for the UAPI source and build adaptations.
 
 Compile, modpost, link and BTF passed against the product MiCode 6.1.25
-kernel. Runtime compatibility and ordinary enforcing userdebug are still
-being verified; registration of an input device is not proof of working touch.
+kernel. Ordinary userdebug with the 105-module early ramdisk boots with
+SELinux enforcing and ro.adb.secure=1. The original CN algorithm service
+processes frames and returns touch points through the real THP interfaces.
+Actual DOWN/MOVE/UP events were captured, and the user confirmed accurate
+clicking and scrolling, including after the display ESD recovery fix.
+The axes use the DT super-resolution factor of 100 (119999 by 266999).
+FOD, advanced gestures and game modes have not been fully tested.
 
 When switching an existing output tree, remove the obsolete generated TCM1
 and feature-only xiaomi_touch modules from product/module install staging
