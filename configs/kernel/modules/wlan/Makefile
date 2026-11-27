@@ -13,7 +13,7 @@ wlan_options := WLAN_ROOT=$(M) WLAN_COMMON_ROOT=cmn WLAN_COMMON_INC=$(M)/cmn \
     CONFIG_IPA_OUT_OF_TREE=y CONFIG_CNSS_OUT_OF_TREE=y CONFIG_WLAN_TX_MON_2_0=y \
     CONFIG_QCA_CLD_WLAN=m CONFIG_QCA_WIFI_ISOC=0 CONFIG_QCA_WIFI_2_0=1 \
     CONFIG_QCA_CLD_WLAN_PROFILE=pineapple_gki_kiwi-v2 MODNAME=qca_cld3_kiwi_v2 \
-    DEVNAME=wlan DYNAMIC_SINGLE_CHIP=kiwi_v2
+    DEVNAME=wlan WLAN_CTRL_NAME=wlan DYNAMIC_SINGLE_CHIP=kiwi_v2
 
 .PHONY: modules modules_install
 modules modules_install:
