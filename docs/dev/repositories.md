@@ -1,7 +1,8 @@
 # houji 仓库发布清单
 
-目标组织为 **SM8650Dev**。本清单是待发布方案；尚未创建 GitHub 仓库、推送、
-重命名本地分支或更换现有 remote，也未安装到当前工作区的 `.repo/local_manifests`。
+发布组织为 **SM8650Dev**，代码分支为 `lineage-23.2`，manifest 分支为 `main`。
+各代码仓库通过独立的 `sm8650dev` remote 发布，原有 origin / upstream 和本地分支
+继续保留；源码目录映射由 XML 管理。当前开发工作区的 `.repo/local_manifests` 未改动。
 
 完整工程共 **22 个组织仓库**：17 个内核相关、2 个 device、2 个 vendor，以及
 1 个 manifest。已有个人仓库可迁移并按下表改名，其余分别 fork / 发布；22 是目标总数，
@@ -95,10 +96,11 @@ OnePlusOSS 上游及 Git 历史继续保留。
 分支名称不会改变原提交 SHA，后续仍可从相应上游 fetch 并 cherry-pick。
 不过上游补丁与当前源码是否冲突，仍取决于两边的代码差异。
 
-表中多数仓库目前是浅克隆。发布前应从对应原上游补全相关历史
-（通常用 `git fetch --unshallow <上游remote>`），核对本地补丁和祖先链再推送。
-单纯把当前浅克隆的目录换个 remote 不等于已经保留全部上游历史。
-保留原上游 remote；若 origin 已指向上游，可先添加名为 `sm8650dev` 的发布 remote。
+上表记录的是整理前的浅克隆状态。2026-11-27 发布准备已从原上游补全所有组织代码
+仓库的浅克隆历史，触摸和多媒体仓库同时补齐原有 partial clone 对象后发布。
+以后接手新的浅克隆时，应先用 `git fetch --unshallow <上游remote>` 补全相关历史；
+单纯换个 remote 不等于保留全部上游历史。原上游 remote 与 `sm8650dev` 发布 remote
+分别保留，不重写现有提交。
 
 例如在 display 仓库中，完成历史及工作区检查后：
 
@@ -110,15 +112,16 @@ git fetch origin shennong-u-oss
 git cherry-pick <上游提交SHA>
 ```
 
-以上仅为发布示例，本次未执行。已有 sm8650dev remote 时应检查其地址，无需重复 add。
+已有 sm8650dev remote 时应检查其地址，无需重复 add。
 不要直接 `push --mirror`，以免把远端引用、临时分支及无关 refs 一并覆盖。
 
-## 发布前还需处理的当前工作区差异
+## 本次发布对工作区差异的处理
 
-- `bt-kernel/slimbus/btfm_slim_codec.c` 已有未提交的 `fallthrough;` 修复，
-  需确认并单独提交后才能完整复现当前源码构建。本次清单改动不代为收录。
-- `oneplus-sm8650` 有现存的源码/构建配置删除以及大量已跟踪的编译产物变化。
-  删除项需独立审查，不能把它们算作本次新增的驱动补丁，也不能把编译产物一并提交。
+- 蓝牙 `slimbus/btfm_slim_codec.c` 的 `fallthrough;` 修复已单独提交为 `4b9b1f4`，
+  随 `bt-kernel` 发布，用来通过源码模块构建中的编译器检查。
+- `oneplus-sm8650` 的视频驱动 `msm_video/driver` 中有 97 项删除，属于构建副本
+  清理，对应的原始 `driver/` 文件仍存在；构建封装会按需重新复制并清理。
+  这些删除、生成的版本头和编译产物变化均不作为源码补丁提交。
 - vendor 项目的 Git LFS 对象也必须随发布上传；只推 Git 指针无法还原构建所需文件。
 
 当前配置仍使用同一国行版本的预编译 DTB/DTBO，`HOUJI_BUILD_DT_FROM_SOURCE`
@@ -132,6 +135,7 @@ git cherry-pick <上游提交SHA>
 它不替代 LineageOS 主 manifest，也不作为普通 project 检出到 `.repo` 内。
 完整同步、roomservice 补丁和依赖维护方式见 [dependencies.md](dependencies.md)。
 
-先建立/迁移 21 个代码仓库，补全历史，处理上述源码差异，再发布 `lineage-23.2` 分支及
-LFS 对象；最后发布 manifest。新工作区同步验证通过后，可用 `repo manifest -r`
-另存一份全工程提交锁定清单，便于复现正式版本。
+发布顺序为代码历史和 LFS 对象、`lineage-23.2` 分支、最后 manifest。
+manifest 仓库还提供 `houji-pinned.xml`，固定本次发布的 24 个 houji 项目提交；
+这不会锁定其他 LineageOS 工程。新工作区同步后，可另用 `repo manifest -r`
+保存全工程提交锁定清单，便于复现正式版本。

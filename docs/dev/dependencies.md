@@ -3,7 +3,8 @@
 完整仓库清单、命名、检出路径及来源见 [repositories.md](repositories.md)。
 `houji.xml` 和三个 `lineage.dependencies` 已按该发布方案整理：自有代码统一使用
 `SM8650Dev` 和 `lineage-23.2`，三个无需修改的直接上游依赖固定到已使用的提交。
-这些是**待发布目标**，远端仓库及分支填充完成后才可供新工作区同步。
+各独立代码仓库经 `sm8650dev` remote 发布，保留原上游历史；新工作区使用该 XML
+补充 LineageOS 主 manifest。manifest 仓库另有固定本次 houji 提交的 `houji-pinned.xml`。
 
 依赖入口为 `device/xiaomi/houji/lineage.dependencies`，递归关联 common、vendor、
 hardware 和 kernel；kernel 继续关联 DTS 以及所有当前使用的外置源码仓库，包含
@@ -11,12 +12,12 @@ hardware 和 kernel；kernel 继续关联 DTS 以及所有当前使用的外置�
 
 ## 发布与首次同步
 
-先发布清单中的代码分支及 LFS 对象，再发布 manifest；本次没有创建远端仓库或推送。
-当前本地 origin、分支和 `.repo/local_manifests` 没有因这份配置更换。
+先发布清单中的代码分支及 LFS 对象，再发布 manifest。
+本地新增独立的 `sm8650dev` 发布 remote，原 origin、分支和 `.repo/local_manifests` 保留。
 不要在本地源码差异及未发布提交尚未处理时，用 `repo sync --force-sync` 覆盖现有目录。
 
 在一个已完成 LineageOS `lineage-23.2` 的 `repo init`、已安装 Git LFS 和配置 GitHub
-SSH 密钥的新工作区中，可以在发布后这样使用：
+SSH 密钥的新工作区中，可以这样使用：
 
 ```sh
 # 以下临时目录用于获取 local manifest 补充仓库：
