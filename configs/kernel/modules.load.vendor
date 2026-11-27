@@ -316,3 +316,4 @@ synx-driver.ko
 ipclite.ko
 msm_video.ko
 msm_kgsl.ko
+msm-eva.ko

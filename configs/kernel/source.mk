@@ -13,7 +13,7 @@ TARGET_KERNEL_CLANG_VERSION := r547379
 KERNEL_NO_GCC := true
 TARGET_KERNEL_ADDITIONAL_FLAGS := LLVM=1 LLVM_IAS=1 DTC_FLAGS=-@
 TARGET_KERNEL_EXT_MODULE_ROOT := $(DEVICE_PATH)/configs/kernel/modules
-TARGET_KERNEL_EXT_MODULES := stock securemsm spu wlan-platform rmnet-mem dataipa rmnet-core rmnet-ext wlan bt mmrm mm-drivers synx display graphics video audio dsp camera touch stock-extra
+TARGET_KERNEL_EXT_MODULES := stock securemsm spu wlan-platform rmnet-mem dataipa rmnet-core rmnet-ext wlan bt mmrm mm-drivers synx display graphics video audio dsp eva camera touch stock-extra
 
 # MiCode DTS still lacks the CN DSP/charging graph needed for Android boot.
 # Keep the base DTBs and overlays from the same firmware release together.
