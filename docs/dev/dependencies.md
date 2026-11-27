@@ -1,43 +1,52 @@
-# Repo 依赖与个人仓库
+# Repo 依赖与 SM8650Dev 发布配置
 
-入口为 `device/xiaomi/houji/lineage.dependencies`，递归关联 common、vendor、kernel 与
-hardware；kernel 的依赖进一步关联官方 DTS 和已公开的外置源码。
-所有依赖显式指定 branch，避免跟随上游默认的 lineage-24.0。
+完整仓库清单、命名、检出路径及来源见 [repositories.md](repositories.md)。
+`houji.xml` 和三个 `lineage.dependencies` 已按该发布方案整理：自有代码统一使用
+`SM8650Dev` 和 `lineage-23.2`，三个无需修改的直接上游依赖固定到已使用的提交。
+这些是**待发布目标**，远端仓库及分支填充完成后才可供新工作区同步。
 
-五个个人仓库的 origin 使用 `git@github.com:nian0114/...`；原三个源码仓库保留 upstream。
-设备树、common、vendor 分支为 `lineage-23.2`，内核保留 `shennong-u-oss`。
+依赖入口为 `device/xiaomi/houji/lineage.dependencies`，递归关联 common、vendor、
+hardware 和 kernel；kernel 继续关联 DTS 以及所有当前使用的外置源码仓库，包含
+触摸、OnePlus 多媒体、蓝牙和 SPU。所有依赖显式指定 revision，避免跟随默认分支。
 
 ## 发布与首次同步
 
-本次仅创建本地提交，未推送。**先将五个个人仓库的相应分支和 LFS 对象推送，
-再让其他工作区 repo sync**，否则远端空仓库无法同步。
-当前已有独立 git clone 的目录，不应在本地提交未推送时使用 `repo sync --force-sync` 覆盖。
+先发布清单中的代码分支及 LFS 对象，再发布 manifest；本次没有创建远端仓库或推送。
+当前本地 origin、分支和 `.repo/local_manifests` 没有因这份配置更换。
+不要在本地源码差异及未发布提交尚未处理时，用 `repo sync --force-sync` 覆盖现有目录。
 
-`houji.xml` 是当前依赖图的完整标准 repo manifest，可直接用于新工作区：
+在一个已完成 LineageOS `lineage-23.2` 的 `repo init`、已安装 Git LFS 和配置 GitHub
+SSH 密钥的新工作区中，可以在发布后这样使用：
 
 ```sh
-# 已完成 LineageOS lineage-23.2 的 repo init，并安装 Git LFS：
+# 以下临时目录用于获取 local manifest 补充仓库：
+git clone --branch main git@github.com:SM8650Dev/android_manifest_houji.git /tmp/houji-manifest
 mkdir -p .repo/local_manifests
-# 从本仓库取得 docs/dev/houji.xml，保存到该目录后：
+cp /tmp/houji-manifest/houji.xml .repo/local_manifests/houji.xml
 repo sync -c -j8
 ```
 
-当前工作区也已安装同内容的 `.repo/local_manifests/houji.xml`，未执行覆盖式同步。
-XML 使用 HTTPS 拉取、SSH 推送；GitHub SSH 的主机信任和账号密钥仍由用户配置。
+也可直接从已发布设备仓库获取本目录的 `houji.xml`。请确保同一路径没有在其他
+manifest 中重复定义。XML 中 `ssh://git@github.com/SM8650Dev/<name>` 与
+`git@github.com:SM8650Dev/<name>.git` 指向同一仓库；使用前者是 Repo remote 的
+URL 写法。直接 GitHub 上游也经 SSH 获取；SPU 仍经 CodeLinaro HTTPS 获取。
 
 ## Roomservice
 
-此版本 Lineage roomservice 原来强制给 repository 添加 `LineageOS/`。
-`vendor/lineage` 本地分支 `houji-lineage-23.2` 已有独立修复提交，支持完整的 owner/repo
-和明确的 remote，旧的不带 owner 的写法仍默认 LineageOS。
+此版本原始 Lineage roomservice 会强制给 repository 添加 `LineageOS/`。
+`vendor/lineage` 现有本地分支 `houji-lineage-23.2` 已有独立修复，支持完整 owner/repo
+和明确 remote。本次不修改该范围外的项目。
 
-新工作区若需要 roomservice 根据新增的 lineage.dependencies 自动发现后续依赖，先应用：
+新工作区若需要 roomservice 读取 `lineage.dependencies` 自动发现新增项目，先安装
+上面的 XML（定义 `houji-github` 和 `houji-clo` remote），再应用已有补丁：
 
 ```sh
 git -C vendor/lineage am "$PWD/device/xiaomi/houji/docs/dev/patches/0001-roomservice-qualified-repositories.patch"
 python3 vendor/lineage/build/tools/roomservice.py lineage_houji true
 ```
 
-已有完整 `houji.xml` 时，标准 repo sync 本身不依赖这个补丁。
-以后新增依赖时需同步维护 dependencies 与完整 manifest；不要让同一路径在多个 manifest 中重复定义。
-源码不完整和当前内核移植阻塞见 [bringup.md](bringup.md)。
+已有完整 `houji.xml` 时，标准 `repo sync` 本身不依赖这个 roomservice 补丁。
+`lineage.dependencies` 中 repository 必须是 owner/repo 或相对于 remote 的项目路径，
+不能填完整 SSH URL；实际获取地址由其 remote 决定。
+以后新增依赖时同步维护 dependencies、完整 XML 和仓库清单。
+源码移植进度见 [bringup.md](bringup.md)。

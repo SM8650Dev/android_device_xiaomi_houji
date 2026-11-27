@@ -1,22 +1,20 @@
 [
   {
-    "repository": "nian0114/device_xiaomi_sm8650-common",
+    "repository": "SM8650Dev/android_device_xiaomi_sm8650-common",
+    "remote": "houji-github",
     "target_path": "device/xiaomi/sm8650-common",
     "branch": "lineage-23.2"
   },
   {
-    "repository": "nian0114/android_kernel_xiaomi_msm8650",
+    "repository": "SM8650Dev/android_kernel_xiaomi_houji",
+    "remote": "houji-github",
     "target_path": "kernel/xiaomi/houji",
-    "branch": "shennong-u-oss"
-  },
-  {
-    "repository": "nian0114/android_vendor_xiaomi_houji",
-    "target_path": "vendor/xiaomi/houji",
     "branch": "lineage-23.2"
   },
   {
-    "repository": "onelots/android_kernel_xiaomi_sm8650-modules",
-    "target_path": "kernel/xiaomi/houji-modules/houji-touch",
-    "branch": "dee2cc21e4e522f9d0ba1cb13ff491160ca54151"
+    "repository": "SM8650Dev/android_vendor_xiaomi_houji",
+    "remote": "houji-github",
+    "target_path": "vendor/xiaomi/houji",
+    "branch": "lineage-23.2"
   }
 ]
