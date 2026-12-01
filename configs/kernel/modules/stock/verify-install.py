@@ -102,6 +102,13 @@ def main():
     args = parser.parse_args()
     kernel = args.kernel_out.resolve()
     manifest = json.loads(args.manifest.read_text())
+    generated = kernel / args.group
+    if not manifest["modules"]:
+        generated.mkdir(parents=True, exist_ok=True)
+        (generated / "Module.symvers").write_text("")
+        print("Stock module manifest is empty; wrote an empty export table.")
+        return
+
     reference = Elf(kernel / "drivers/misc/hwid/hwid.ko")
     reference_flags = reference.modinfo()["vermagic"][0].split()[1:]
     exports = {}
@@ -115,10 +122,6 @@ def main():
 
     verified = []
     exported = []
-    if not manifest["modules"]:
-        print("Stock module manifest is empty; nothing to verify or stage.")
-        return
-
     for entry in manifest["modules"]:
         path = args.manifest.parent / entry["file"]
         if path.name != entry["file"] or path.suffix != ".ko":
@@ -152,7 +155,6 @@ def main():
             exports[name] = crc
         verified.append(path)
 
-    generated = kernel / args.group
     generated.mkdir(exist_ok=True)
     symvers = "".join(
         f"{crc:#010x}\t{name}\t{provider}\t{kind}\t{namespace}\n"
